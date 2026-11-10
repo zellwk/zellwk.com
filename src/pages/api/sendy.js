@@ -1,10 +1,13 @@
 import { lists, sendy } from '../../services/sendy.js'
 import { ph } from '../../services/tracking/ph/node.js'
+import { verifyTurnstile } from '../../services/turnstile.js'
 import { parseData } from '../../services/utils.js'
 export const prerender = false
 
 export async function POST(context) {
-  const { phone, name, email, list, redirect } = await parseData(context)
+  const data = await parseData(context)
+  const { phone, name, email, list, redirect } = data
+  const turnstileToken = data['cf-turnstile-response']
 
   // Only redirects within the site
   const isLocalRedirect =
@@ -12,7 +15,23 @@ export async function POST(context) {
   const redirectURL = isLocalRedirect ? redirect : '/newsletter/confirm/'
 
   // Fakes success for spammers
-  if (phone) return context.redirect(redirectURL, 303)
+  if (phone || !turnstileToken) return context.redirect(redirectURL, 303)
+
+  // Fails closed when Cloudflare can't be reached
+  let isHuman
+  try {
+    isHuman = await verifyTurnstile({
+      token: turnstileToken,
+      secretKey: import.meta.env.TURNSTILE_SECRET_KEY,
+    })
+  } catch (error) {
+    console.error('Turnstile siteverify failed', error)
+    return new Response(
+      "Sorry, I couldn't subscribe you right now. Please try again in a few minutes.",
+      { status: 503 },
+    )
+  }
+  if (!isHuman) return context.redirect(redirectURL, 303)
 
   const response = await sendy.subscribe({
     context,

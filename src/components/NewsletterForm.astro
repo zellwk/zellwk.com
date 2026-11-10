@@ -26,17 +26,41 @@ const { list = 'main', redirect = '/newsletter/confirm/' } = Astro.props
       required
     />
   </div>
+  <div
+    class="cf-turnstile"
+    data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+    data-size="flexible"
+    data-theme="dark"
+  >
+  </div>
   <button class="button !pigment-red-filled" type="submit">Subscribe</button>
+  <p class="newsletter-form-status" role="status" hidden></p>
 </Form>
 
 <script>
   import { preventSpam } from '@splendidlabz/utils/dom'
 
-  // Blocks submissions that come too fast or without interaction
+  // Loads Turnstile once, however many forms the page has
+  const turnstileScript = document.createElement('script')
+  turnstileScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+  turnstileScript.async = true
+  document.head.append(turnstileScript)
+
+  // Blocks submissions that come too fast, without interaction or before Turnstile passes
   for (const form of document.querySelectorAll('.newsletter-form')) {
     preventSpam(form, { honeypotField: 'phone', honeypotDuration: 1000 })
     form.addEventListener('submit', event => {
-      if (form.containsSpam()) event.preventDefault()
+      if (form.containsSpam()) return event.preventDefault()
+
+      const hasTurnstileToken = form.querySelector(
+        '[name="cf-turnstile-response"]',
+      )?.value
+      if (hasTurnstileToken) return
+
+      event.preventDefault()
+      const status = form.querySelector('.newsletter-form-status')
+      status.hidden = false
+      status.textContent = 'Finish the check above, then press Subscribe again.'
     })
   }
 </script>

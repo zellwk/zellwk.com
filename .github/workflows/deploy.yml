@@ -53,9 +53,11 @@ jobs:
         env:
           FB_CAPI_TOKEN: ${{ secrets.FB_CAPI_TOKEN }}
           PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
           POSTMARK_KEY: ${{ secrets.POSTMARK_KEY }}
           SENDY_API_KEY: ${{ secrets.SENDY_API_KEY }}
           SPLENDID_LICENSE_KEY: ${{ secrets.SPLENDID_LICENSE_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         run: npm run build
 
       - name: Save Astro image cache
