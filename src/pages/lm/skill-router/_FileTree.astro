@@ -1,0 +1,45 @@
+---
+// A folder drawn the way `tree` prints it, with an optional `part` beside
+// each file. Keep the branch characters in this file: prettier-plugin-astro
+// corrupts `prettier-ignore` blocks that follow multi-byte characters.
+const { root, class: klass } = Astro.props
+
+const rows = [{ name: root.name }, ...getRows({ files: root.children })]
+
+/**
+ * getRows
+ * Flattens a folder into rows prefixed with tree branches.
+ *
+ * @typedef {{ name: string, part?: string, children?: FileNode[] }} FileNode
+ *
+ * @param {object} opts
+ * @param {FileNode[]} opts.files
+ * @param {string} [opts.indent] Branches drawn by the parents
+ * @returns {{ name: string, part?: string }[]}
+ */
+function getRows({ files, indent = '' }) {
+  return files.flatMap((file, index) => {
+    const isLast = index === files.length - 1
+
+    // Draws a corner for the last file, a tee for the rest
+    const branch = isLast ? '└── ' : '├── '
+    const row = { name: indent + branch + file.name, part: file.part }
+    if (!file.children) return [row]
+
+    // Carries a vertical line down past a folder that has siblings below
+    const childIndent = indent + (isLast ? '    ' : '│   ')
+    return [row, ...getRows({ files: file.children, indent: childIndent })]
+  })
+}
+---
+
+<ul class:list={[klass]}>
+  {
+    rows.map(row => (
+      <li class:list={[row.part && 'is-part']}>
+        <span class="file">{row.name}</span>
+        <span class="part">{row.part}</span>
+      </li>
+    ))
+  }
+</ul>

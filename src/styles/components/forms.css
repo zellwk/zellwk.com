@@ -54,17 +54,17 @@ form {
   }
 }
 
-/* Inside the skill router's form cards, the red card border marks the form,
-   so the fields go quiet. The name and email fields each take the card's
-   full width. */
+/* Inside the skill router's form cards: grey fields with orange labels */
 .router-form .newsletter-form {
   --border-color: var(--color-zgray-600);
 
   .label {
-    color: var(--color-zgray-300);
+    color: var(--color-zorange-500);
   }
+}
 
-  .grid-simple {
-    --cols: 1;
-  }
+/* The closing box sits in a half-width column, so the name and email fields
+   each take the card's full width */
+.router-box .newsletter-form .grid-simple {
+  --cols: 1;
 }

@@ -3,6 +3,8 @@
   --border-color: var(--color-zpurple-900);
   --radius: 0.5rlh;
   --spacing: 0.25rlh;
+  --padding: 1.5rem;
+  --gap: 1.5rem;
   --outline-width: 2px;
 
   /* For gaps */

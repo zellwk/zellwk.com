@@ -5,6 +5,7 @@
 
   /**
    * @typedef {object} Props
+   * @property {string} [class] Classes added to the form
    * @property {string} [list] Sendy list key
    * @property {string} [redirect] Page after subscribing
    * @property {string} [buttonText] Submit button label
@@ -13,6 +14,7 @@
 
   /** @type {Props} */
   let {
+    class: klass = '',
     list = 'main',
     redirect = '/newsletter/confirm/',
     buttonText = 'Subscribe',
@@ -59,7 +61,7 @@
 </script>
 
 <Form
-  class="vertical newsletter-form"
+  class="vertical newsletter-form {klass}"
   action="/api/sendy/"
   honeypotDuration={1000}
   honeypotName="phone"

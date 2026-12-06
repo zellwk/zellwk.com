@@ -3,9 +3,8 @@
 import contextWindow from '@/assets/leads/skill-router/context-window.png'
 import NewsletterForm from '@/components/NewsletterForm.svelte'
 import Base from '@/layouts/Base.astro'
-import { Heading, Image, SVG } from '@splendidlabz/astro'
-import { FancyList } from '@splendidlabz/astro/svelte'
-import RouterBox from './_RouterBox.astro'
+import { Heading, Image, Markdown, SVG } from '@splendidlabz/astro'
+import FileTree from './_FileTree.astro'
 
 const SEOProps = {
   title: 'How to run 100 Claude skills without burning 8,000 tokens a chat',
@@ -16,41 +15,37 @@ const SEOProps = {
 
 // The router's files as of the build on 6 Dec. `part` ties a file to the
 // offer's list.
-const tree = [
-  { file: 'load-skill/' },
-  { file: '├── install.md', part: 'A setup guide' },
-  { file: '├── package.json' },
-  { file: '├── scripts/' },
-  { file: '│   ├── install.js', part: 'An install script' },
-  { file: '│   ├── lib.js' },
-  { file: '│   ├── load-skill.js' },
-  { file: '│   └── skill-router.js', part: 'The router' },
-  { file: '└── SKILL.md', part: 'Call a skill by name' },
-]
+const files = {
+  name: 'load-skill/',
+  children: [
+    { name: 'install.md', part: 'An installation file' },
+    { name: 'package.json' },
+    {
+      name: 'scripts/',
+      children: [
+        { name: 'install.js' },
+        { name: 'lib.js' },
+        { name: 'load-skill.js' },
+        { name: 'skill-router.js', part: 'The router' },
+      ],
+    },
+    { name: 'SKILL.md', part: 'The loader skill' },
+  ],
+}
 
 const zip = [
   {
-    title: 'The router',
-    body: 'Before each prompt, a free model on the computer (qwen3:8b) reads what you typed and picks one skill. Claude Code or Codex reads only that skill.',
+    title: 'The router itself',
+    body: `A free model on your computer reads every prompt and picks a skill when appropriate, and feeds it to the model you're running`,
   },
   {
-    title: 'Call a skill by name',
-    body: 'Type /skill-name and the router loads that skill anyway, just as Claude does without the router.',
+    title: 'An installation file',
+    body: `Adds the router and all the necessary libraries you'll need`,
   },
   {
-    title: 'An install script',
-    body: 'It adds the router to Claude Code for you.',
+    title: 'A loader skill',
+    body: 'Lets you write your skill references normally and Claude and Codex will still find it',
   },
-  {
-    title: 'A setup guide',
-    body: 'Install Ollama, download the model, run the script, and check that the router picks a skill.',
-  },
-]
-
-const audience = [
-  'You use Claude Code or Codex.',
-  "You've built more skills than any one chat uses.",
-  'Your computer can run an 8B model.',
 ]
 
 const without = [
@@ -93,20 +88,15 @@ const contextRows = [
             <p>
               I run all of my skills in Claude Code with only <strong>
                 369 tokens</strong
-              >.
+              >. This works in Claude Code and Codex.
             </p>
-            <p>
-              How it works: A free model on the computer reads each prompt and
-              picks the one skill it needs. Works in both Claude Code and Codex.
-            </p>
-
-            <a
-              href="#get-the-router"
-              class="button button-large pigment-cyan-filled self-start"
-            >
-              Get the router
-            </a>
           </div>
+          <a
+            href="#get-the-router"
+            class="button button-large pigment-cyan-filled self-start"
+          >
+            Get the router
+          </a>
         </div>
 
         <figure class="context-shot">
@@ -127,39 +117,8 @@ const contextRows = [
     </div>
   </section>
 
-  <!-- Sign-up: the Image Systems "Available Now" section
-       (partials/image-systems/9.pricing.astro), with the form in place of
-       the checkout button. The hero's button jumps here. -->
-  <section id="get-the-router" class="section bg-zpurple-900">
-    <div class="wrap">
-      <div class="vertical gap-6">
-        <Heading class="gap-3" center>
-          <h2 class="h1 text-zorange-500">Get The Skill Router</h2>
-        </Heading>
-
-        <div class="prose-responsive max-w-narrow mx-auto text-center">
-          <p>Excited to get this router in your hands.</p>
-          <p>Fill in your name and email below to get the router.</p>
-        </div>
-
-        <div class="card card-red vertical gap-2 router-form router-signup">
-          <NewsletterForm
-            client:load
-            list="skillRouter"
-            redirect="/lm/skill-router/confirm/"
-            buttonText="Get the router"
-            buttonClass="button button-large pigment-cyan-filled"
-          />
-          <p class="text-8 text-zgray-500 text-center italic">
-            No spam. Unsubscribe anytime.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 2. What's in the router: the files themselves, then what each part does -->
-  <section class="section">
+  <section class="section bg-zpurple-900">
     <div class="wrap">
       <div class="vertical gap-8 max-w-mid mx-auto">
         <Heading center>
@@ -170,16 +129,7 @@ const contextRows = [
           <div
             class="card router-tree-card !bg-zpurple-1100 [--border-color:var(--color-zgray-750)]"
           >
-            <ul class="router-tree">
-              {
-                tree.map(row => (
-                  <li class:list={[row.part && 'is-part']}>
-                    <span class="file">{row.file}</span>
-                    <span class="part">{row.part}</span>
-                  </li>
-                ))
-              }
-            </ul>
+            <FileTree class="router-tree" root={files} />
           </div>
 
           <div class="vertical gap-6">
@@ -191,73 +141,6 @@ const contextRows = [
                 </div>
               ))
             }
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. How it works: the one-line idea, proved by the two numbers -->
-  <section class="section">
-    <div class="wrap">
-      <div class="vertical gap-8 max-w-mid mx-auto">
-        <h2 class="h2 max-w-narrow mx-auto text-center text-balance">
-          <span class="block text-zgray-400"
-            >Instead of loading every skill into every chat,</span
-          >
-          <span class="block text-zorange-500"
-            >let a free model on the computer pick the one you need.</span
-          >
-        </h2>
-
-        <div class="grid-simple bp9:[--cols:2] gap-4">
-          <div class="vertical gap-2">
-            <p class="text-center italic text-neutral-400 text-balance">
-              Claude Code on its own, with 100 skills
-            </p>
-            <div
-              class="card vertical gap-3 p-3 rounded-1r flex-grow"
-              style="border-color: var(--color-zred-500); background-color: var(--color-zred-850);"
-            >
-              <p class="snug text-13 bp8:text-15 text-zred-500">
-                About 8,000 tokens a chat
-              </p>
-              <FancyList
-                class="ml-0 simple-svg fill-zred-500 text-zred-50"
-                icon="ph:x"
-                items={without}
-              />
-            </div>
-          </div>
-
-          <div class="vertical gap-2">
-            <p class="text-center italic text-neutral-400 text-balance">
-              Claude Code with the router
-            </p>
-            <div
-              class="card vertical gap-3 p-3 rounded-1r flex-grow"
-              style="border-color: var(--color-zgreen-500); background-color: var(--color-zgreen-900);"
-            >
-              <p class="snug text-13 bp8:text-15 text-zgreen-500">
-                369 tokens a chat
-              </p>
-              <div class="context-panel">
-                <div class="context-head">
-                  <span class="context-title">Context usage</span>
-                  <span>/context</span>
-                </div>
-                <ul class="context-rows">
-                  {
-                    contextRows.map(row => (
-                      <li class:list={[row.lit && 'is-lit']}>
-                        <span>{row.name}</span>
-                        <span>{row.tokens}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -285,40 +168,19 @@ const contextRows = [
           </div>
           <div class="vertical gap-8">
             <div class="prose-responsive">
-              <p>
-                I taught myself to code, worked as a frontend developer, and
-                wrote courses like Learn JavaScript and Practical Astro. Now I
-                build AI agents and skills.
-              </p>
-              <p>
-                I've built up about 100 skills in Claude Code. Together they
-                cost 8,000 tokens in every chat and every subagent I spawned,
-                and most of my daily work needed one or two of them.
-              </p>
-              <p>
-                So I handed the skill loading to a local model. It took me two
-                to three days to make the router work, then a few more days to
-                fit it into Claude Code. Now my skills cost 369 tokens a chat,
-                and I've packaged the whole setup so you can install it too.
-              </p>
-            </div>
+              <!-- prettier-ignore -->
+              <Markdown> 
+                Hey, I'm Zell. 
+              </Markdown>
 
-            <div class="vertical gap-4">
-              <p class="eyebrow">I've been featured in</p>
-              <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
-                <SVG
-                  class="h-5 simple-svg fill-neutral-400"
-                  icon="smashing-mag"
-                />
-                <SVG
-                  class="h-5 simple-svg fill-neutral-400"
-                  icon="css-tricks"
-                />
-                <SVG
-                  class="h-5 simple-svg fill-neutral-400"
-                  icon="a-list-apart"
-                />
-              </div>
+              <!-- prettier-ignore -->
+              <Markdown> 
+                I think Claude is amazing, but it's very expensive.
+                
+                I don't like wasting resources, so I built this router to save on tokens to my subscription can do more for me with the same amount of money. 
+
+                Simple as that.  
+              </Markdown>
             </div>
           </div>
         </div>
@@ -326,33 +188,57 @@ const contextRows = [
     </div>
   </section>
 
-  <!-- 5. Close: the last reason to sign up beside the same box as the hero -->
-  <section class="section bg-zpurple-900">
+  <section class="section-mini">
     <div class="wrap">
-      <div
-        class="grid-simple bp9:[--cols:2] gap-10 bp9:gap-12 items-center max-w-[60rem] mx-auto"
-      >
-        <div
-          class="card vertical gap-4 !bg-zpurple-1100 [--border-color:var(--color-zgray-750)]"
-        >
-          <h2 class="h4 text-zorange-500">This is for you if...</h2>
-          <FancyList
-            class="ml-0 simple-svg fill-zgreen-500"
-            icon="ph:check"
-            items={audience}
-          />
-          <hr class="border-zgray-750" />
-          <h3 class="h4 text-zgray-400">...but not if:</h3>
-          <FancyList
-            class="ml-0 simple-svg fill-zred-500 text-neutral-400"
-            icon="ph:x"
-            items={[
-              'You have a handful of skills. Loading them all costs about as much as the router saves.',
-            ]}
-          />
+      <div class="vertical items-center gap-2 max-w-max mx-auto">
+        <p class="eyebrow">I've been featured in</p>
+        <div class="flow gap-x-10">
+          <SVG class="h-8 simple-svg fill-neutral-400" icon="smashing-mag" />
+          <SVG class="h-8 simple-svg fill-neutral-400" icon="css-tricks" />
+          <SVG class="h-8 simple-svg fill-neutral-400" icon="a-list-apart" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Sign-up: the Image Systems "Available Now" section
+       (partials/image-systems/9.pricing.astro), with the form in place of
+       the checkout button. The hero's button jumps here. -->
+  <section id="get-the-router" class="section bg-zpurple-900">
+    <div class="wrap">
+      <div class="vertical gap-6">
+        <Heading class="gap-3" center>
+          <h2 class="h1 text-zorange-500">Get The Skill Router</h2>
+        </Heading>
+
+        <div class="prose-responsive max-w-narrow mx-auto text-center">
+          <p>Excited to get this router in your hands.</p>
         </div>
 
-        <RouterBox />
+        <div class="vertical gap-2">
+          <!-- Styled as the course cards (components/FeatureCard.astro) -->
+          <div
+            class="feature-card router-form w-full max-w-[33rem] mx-auto [--padding:calc(var(--spacing)*4)]"
+          >
+            <header>
+              <div class="h4 text-zorange-500">The Skill Router</div>
+            </header>
+            <div class="content">
+              <p>Fill in your name and email below to get the router.</p>
+              <NewsletterForm
+                client:load
+                list="skillRouter"
+                redirect="/lm/skill-router/confirm/"
+                class="border-black"
+                buttonText="Send me the router"
+                buttonClass="button pigment-cyan-filled"
+              />
+            </div>
+          </div>
+          <p class="text-6 text-zgray-500 text-center italic">
+            No spam. Unsubscribe anytime.
+          </p>
+        </div>
       </div>
     </div>
   </section>

@@ -220,10 +220,3 @@
     );
   }
 }
-
-/* The sign-up section's form box, centred at a form's width */
-.router-signup {
-  width: min(100%, 28rem);
-  margin-inline: auto;
-  background-color: var(--color-zpurple-1000);
-}

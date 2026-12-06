@@ -1,5 +1,6 @@
 .button {
   @apply snug;
+  @apply text-9;
   --font-weight: 800;
   --font-width: 100;
   padding: 0.5em 1.25em;
