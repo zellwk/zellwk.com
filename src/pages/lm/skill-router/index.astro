@@ -1,0 +1,147 @@
+---
+import NewsletterForm from '@/components/NewsletterForm.svelte'
+import Base from '@/layouts/Base.astro'
+import { Heading } from '@splendidlabz/astro'
+import { FancyList } from '@splendidlabz/astro/svelte'
+
+const SEOProps = {
+  title: 'How to run 100 Claude skills without burning 8,000 tokens a chat',
+  description:
+    'Get the skill router that took my 100 Claude Code skills from 8,000 tokens a chat to 369.',
+  noindex: true,
+}
+
+const audience = [
+  'You use Claude Code.',
+  "You've built more skills than any one chat uses.",
+  'Your computer can run an 8B model.',
+]
+---
+
+<Base {...SEOProps}>
+  <div class="wrap">
+    <section class="vertical gap-8 max-w-narrow mx-auto">
+      <div class="vertical gap-4">
+        <h1 class="h1">
+          How to run 100 Claude skills without burning 8,000 tokens a chat
+        </h1>
+        <p>
+          Hey, I'm Zell. I run about 100 skills in Claude Code, and they cost me
+          369 tokens a chat. Leave your name and email, and I'll send you the
+          router that does it.
+        </p>
+        <NewsletterForm
+          client:load
+          list="skillRouter"
+          redirect="/lm/skill-router/confirm/"
+          buttonText="Send me the router"
+        />
+        <p class="text-zgray-500">
+          You'll also get my newsletter, with updates on my latest projects and
+          articles.
+        </p>
+      </div>
+
+      <div class="vertical gap-4">
+        <h2 class="h3 text-zorange-500">What's in the zip</h2>
+        <ul class="vertical gap-2 list-disc pl-6">
+          <li>
+            The router. Before each prompt, a free model on your computer
+            (qwen3:8b) reads what you typed and picks one skill. Claude reads
+            only that skill.
+          </li>
+          <li>
+            Call a skill by name. Type /skill-name and the router loads that
+            skill straight away.
+          </li>
+          <li>
+            An install script that adds the router to Claude Code for you.
+          </li>
+          <li>
+            A setup guide: install Ollama, download the model, run the script,
+            and check that the router picks a skill.
+          </li>
+        </ul>
+      </div>
+
+      <div class="vertical gap-4">
+        <h2 class="h3 text-zorange-500">Who it's for</h2>
+        <FancyList
+          class="simple-svg fill-zorange-500"
+          icon="ph:check"
+          items={audience}
+        />
+        <p>
+          Not for you if you have a handful of skills. Claude Code's own loading
+          costs you about as much as the router saves.
+        </p>
+      </div>
+
+      <div class="vertical gap-4">
+        <h2 class="h2">
+          Instead of loading every skill into every chat, let a free model on
+          your computer pick the one you need.
+        </h2>
+        <p>
+          Claude Code loads every skill's description into each chat, and into
+          each subagent you spawn. With 100 skills, that's about 8,000 tokens
+          every time, and a chat usually needs one of them.
+        </p>
+        <p>
+          The router hands that choice to <code>qwen3:8b</code>, running in
+          Ollama on your computer. It reads your prompt and picks the skill.
+          Claude loads only that one.
+        </p>
+      </div>
+
+      <div class="vertical gap-4">
+        <h2 class="h3 text-zorange-500">Why I built the router</h2>
+        <p>
+          I taught myself to code, worked as a frontend developer, and wrote
+          courses like Learn JavaScript and Practical Astro. Now I build AI
+          agents and skills.
+        </p>
+        <p>
+          I've built up about 100 skills in Claude Code. Together they cost
+          8,000 tokens in every chat and every subagent I spawned, and most of
+          my daily work needed one or two of them.
+        </p>
+        <p>
+          So I handed the skill loading to a local model. It took me two to
+          three days to make the router work, then a few more days to fit it
+          into Claude Code. Now my skills cost 369 tokens a chat, and I've
+          packed the whole setup into a small zip for you.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="section bg-zpurple-900 mt-section">
+    <div class="wrap">
+      <div class="vertical gap-6">
+        <Heading center>
+          <h2 class="h1 text-zorange-500">Get the router</h2>
+        </Heading>
+
+        <div class="prose-responsive max-w-narrow mx-auto">
+          <p>
+            Leave your name and email, and I'll send you the zip with the
+            router, the install script and the setup guide.
+          </p>
+
+          <NewsletterForm
+            client:load
+            list="skillRouter"
+            redirect="/lm/skill-router/confirm/"
+            buttonText="Send me the router"
+          />
+
+          <p class="text-zgray-500">
+            You'll also get my newsletter, with updates on my latest projects
+            and articles.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
