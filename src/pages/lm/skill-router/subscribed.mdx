@@ -4,11 +4,19 @@ title: Here's your router
 noindex: true
 ---
 
-[Download the router](/downloads/skill-router.zip)
+The router is called `load-skill`, and it has an installation file inside.
 
-The router is called load-skill, and it has an installation file inside. Drop it into Claude Code, and Claude walks you through installing and using the router. It will:
+Drop it into Claude Code or Codex and it'll walk you through the installation process. It will:
 
 - install Node and Ollama, if you don’t have them yet
-- download qwen3:8b, the small model the router runs on (about 5 GB)
-- move your skills into a folder that loads only when a message needs one
-- check that the router picks the right skill for a phrase you’d type
+- download `qwen3:8b`, the small model the router runs on
+- move your skills into a folder so Claude and Codex don't register them
+
+When your prompt needs a skill, the router will find it and get Claude Code and Codex to load it.
+
+<a
+  class="button button-large pigment-cyan-filled self-start"
+  href="/downloads/skill-router.zip"
+>
+  Download the router
+</a>
