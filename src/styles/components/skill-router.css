@@ -61,56 +61,6 @@
   white-space: nowrap;
 }
 
-/*
- * The sign-up box (pages/lm/skill-router/_RouterBox.astro), from the newsletter page's
- * .newsletter-title in follow-my-journey.css, a size smaller to fit the
- * hero's side column. The card comes later in the markup and has a
- * background, so it covers the bottom of the title. The title lifts when the
- * reader points at or types in the card.
- */
-.router-box {
-  display: grid;
-}
-
-.router-box-title {
-  --y: 0.3em;
-  font-family: var(--font-june);
-  font-size: var(--text-13);
-  line-height: 1;
-  font-weight: 400;
-  text-align: center;
-  color: var(--color-zred-500);
-  transform: translateY(var(--y));
-  transition: transform 200ms ease;
-  font-variation-settings: 'STYL' 80;
-
-  @media (width >= 800px) {
-    font-size: var(--text-15);
-  }
-}
-
-.router-box:has(.router-box-title:hover, .card:hover, .card:focus-within)
-  .router-box-title {
-  --y: 0.12em;
-}
-
-.router-box .card {
-  position: relative;
-  background-color: var(--color-zpurple-1000);
-}
-
-/* Matches the course cards' checklist (.checklist in feature-card.css) */
-.router-box-list {
-  margin-left: 0;
-  font-size: var(--text-8);
-  color: var(--color-neutral-400);
-  fill: var(--color-zorange-500);
-
-  li + li {
-    margin-top: var(--spacing);
-  }
-}
-
 /* A phone needs the card's side room for the tree's longest line */
 @media (width < 600px) {
   .router-tree-card {
@@ -157,66 +107,5 @@
       flex-wrap: wrap;
       column-gap: 1ch;
     }
-  }
-}
-
-/* The green card's proof: Claude Code's /context, redrawn with every row
-   muted except Skills */
-.context-panel {
-  padding-block-end: 0.5rem;
-  border: 1px solid
-    color-mix(in oklch, var(--color-zgreen-500) 35%, var(--color-zgreen-900));
-  border-radius: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-neutral-500);
-  background-color: var(--color-zpurple-1100);
-
-  @media (width >= 600px) {
-    font-size: 0.875rem;
-  }
-}
-
-.context-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-block-end: 0.5rem;
-  padding: 0.625rem 0.75rem;
-  border-block-end: 1px solid var(--color-zgray-800);
-}
-
-.context-title {
-  font-weight: 700;
-  color: var(--color-neutral-200);
-}
-
-.context-rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 0;
-    padding: 0.125rem 0.75rem;
-  }
-
-  li > span:last-child {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .is-lit {
-    font-weight: 700;
-    color: var(--color-zgreen-500);
-    background-color: color-mix(
-      in oklch,
-      var(--color-zgreen-500) 14%,
-      transparent
-    );
   }
 }

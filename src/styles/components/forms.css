@@ -62,9 +62,3 @@ form {
     color: var(--color-zorange-500);
   }
 }
-
-/* The closing box sits in a half-width column, so the name and email fields
-   each take the card's full width */
-.router-box .newsletter-form .grid-simple {
-  --cols: 1;
-}
