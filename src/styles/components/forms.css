@@ -28,10 +28,6 @@ form {
     @apply text-8;
   }
 
-  .input-container {
-    gap: 0.5lh;
-  }
-
   /* Override autofill bright background */
   /* input:-webkit-autofill,
   input:-webkit-autofill:hover,
