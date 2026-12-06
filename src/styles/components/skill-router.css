@@ -1,0 +1,229 @@
+/* The skill router's squeeze page, pages/lm/skill-router/ */
+
+/*
+ * The hero's proof: Claude Code's /context (assets/leads/skill-router/
+ * context-window.png), cropped to the last columns of the grid and the list.
+ * The grid fades into the terminal's black, so the eye starts on the list.
+ * The mark and the label sit on the Skills row, placed in % of the image
+ * (1026 × 686, a 2× screenshot).
+ */
+.context-shot {
+  overflow: clip;
+  margin: 0;
+  border: 1px solid var(--color-zgray-800);
+  border-radius: 0.75rem;
+  background-color: #000;
+}
+
+.context-shot-frame {
+  container-type: inline-size;
+  position: relative;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent 2%, #000 19%);
+  }
+
+  /* A phone has room for the list alone, so the grid moves out of view */
+  @media (width < 600px) {
+    width: 123.6%;
+    margin-inline-start: -23.6%;
+  }
+}
+
+.context-shot-mark {
+  position: absolute;
+  top: 68.8%;
+  left: 20.2%;
+  width: 43.8%;
+  height: 6.7%;
+  border-radius: 0.25rem;
+  background-color: color-mix(in oklch, var(--color-zorange-500) 24%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--color-zorange-500) 55%, transparent);
+}
+
+.context-shot-label {
+  position: absolute;
+  top: 72.2%;
+  left: 66.5%;
+  font-family: var(--font-june);
+
+  /* Scales with the picture, so the label fits between the mark and the
+     frame's right edge at every width */
+  font-size: 3.5cqi;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--color-zorange-500);
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+
+/*
+ * The sign-up box (pages/lm/skill-router/_RouterBox.astro), from the newsletter page's
+ * .newsletter-title in follow-my-journey.css, a size smaller to fit the
+ * hero's side column. The card comes later in the markup and has a
+ * background, so it covers the bottom of the title. The title lifts when the
+ * reader points at or types in the card.
+ */
+.router-box {
+  display: grid;
+}
+
+.router-box-title {
+  --y: 0.3em;
+  font-family: var(--font-june);
+  font-size: var(--text-13);
+  line-height: 1;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-zred-500);
+  transform: translateY(var(--y));
+  transition: transform 200ms ease;
+  font-variation-settings: 'STYL' 80;
+
+  @media (width >= 800px) {
+    font-size: var(--text-15);
+  }
+}
+
+.router-box:has(.router-box-title:hover, .card:hover, .card:focus-within)
+  .router-box-title {
+  --y: 0.12em;
+}
+
+.router-box .card {
+  position: relative;
+  background-color: var(--color-zpurple-1000);
+}
+
+/* Matches the course cards' checklist (.checklist in feature-card.css) */
+.router-box-list {
+  margin-left: 0;
+  font-size: var(--text-8);
+  color: var(--color-neutral-400);
+  fill: var(--color-zorange-500);
+
+  li + li {
+    margin-top: var(--spacing);
+  }
+}
+
+/* A phone needs the card's side room for the tree's longest line */
+@media (width < 600px) {
+  .router-tree-card {
+    padding-inline: 1rem;
+  }
+}
+
+/* The router's files, drawn as `tree` prints them, with each file's part of the
+   offer beside it */
+.router-tree {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-neutral-500);
+
+  li {
+    display: contents;
+  }
+
+  .file {
+    white-space: pre;
+  }
+
+  .is-part .file {
+    color: var(--color-neutral-200);
+  }
+
+  .part {
+    color: var(--color-zorange-500);
+  }
+
+  /* A phone has no room for a second column, so each part follows its file
+     on the same line */
+  @media (width < 600px) {
+    display: block;
+    font-size: 0.75rem;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1ch;
+    }
+  }
+}
+
+/* The green card's proof: Claude Code's /context, redrawn with every row
+   muted except Skills */
+.context-panel {
+  padding-block-end: 0.5rem;
+  border: 1px solid
+    color-mix(in oklch, var(--color-zgreen-500) 35%, var(--color-zgreen-900));
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-neutral-500);
+  background-color: var(--color-zpurple-1100);
+
+  @media (width >= 600px) {
+    font-size: 0.875rem;
+  }
+}
+
+.context-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-block-end: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border-block-end: 1px solid var(--color-zgray-800);
+}
+
+.context-title {
+  font-weight: 700;
+  color: var(--color-neutral-200);
+}
+
+.context-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.125rem 0.75rem;
+  }
+
+  li > span:last-child {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .is-lit {
+    font-weight: 700;
+    color: var(--color-zgreen-500);
+    background-color: color-mix(
+      in oklch,
+      var(--color-zgreen-500) 14%,
+      transparent
+    );
+  }
+}
+
+/* The sign-up section's form box, centred at a form's width */
+.router-signup {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  background-color: var(--color-zpurple-1000);
+}

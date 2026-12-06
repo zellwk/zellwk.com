@@ -53,3 +53,18 @@ form {
     color: var(--color-zred-500);
   }
 }
+
+/* Inside the skill router's form cards, the red card border marks the form,
+   so the fields go quiet. The name and email fields each take the card's
+   full width. */
+.router-form .newsletter-form {
+  --border-color: var(--color-zgray-600);
+
+  .label {
+    color: var(--color-zgray-300);
+  }
+
+  .grid-simple {
+    --cols: 1;
+  }
+}

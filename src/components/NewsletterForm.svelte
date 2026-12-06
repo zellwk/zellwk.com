@@ -8,6 +8,7 @@
    * @property {string} [list] Sendy list key
    * @property {string} [redirect] Page after subscribing
    * @property {string} [buttonText] Submit button label
+   * @property {string} [buttonClass] Submit button classes
    */
 
   /** @type {Props} */
@@ -15,6 +16,7 @@
     list = 'main',
     redirect = '/newsletter/confirm/',
     buttonText = 'Subscribe',
+    buttonClass = 'button !pigment-red-filled',
   } = $props()
 
   let status = $state('info')
@@ -78,7 +80,7 @@
     />
   </div>
   <button
-    class="button !pigment-red-filled"
+    class={buttonClass}
     disabled={!isMounted || isSubmitting}
     type="submit">{buttonText}</button
   >
