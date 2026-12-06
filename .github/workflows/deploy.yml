@@ -88,16 +88,8 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
         run: npm run sync
 
+      # Uses the SSH agent and known host set up above, like deploy.js
       - name: Deploy and restart on server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script: |
-            cd /var/www/zellwk.com
-            git fetch origin
-            git reset --hard origin/master
-            npm install
-            npm run restart
+        run: >-
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+          'cd /var/www/zellwk.com && git fetch origin && git reset --hard origin/master && npm install && npm run restart'
