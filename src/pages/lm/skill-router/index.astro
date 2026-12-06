@@ -47,24 +47,6 @@ const zip = [
     body: 'Lets you write your skill references normally and Claude and Codex will still find it',
   },
 ]
-
-const without = [
-  "Claude Code loads every skill's description into each chat.",
-  'It loads them again into each subagent you spawn.',
-  'A chat usually needs one of them.',
-]
-
-// Claude Code's /context with the router in place, from
-// Videos/Video 5/raw/Context window.png. The same rows as the video's G1 scene.
-const contextRows = [
-  { name: 'System prompt', tokens: '7.4k' },
-  { name: 'System tools', tokens: '12.8k' },
-  { name: 'MCP server instructions', tokens: '69' },
-  { name: 'Custom agents', tokens: '914' },
-  { name: 'Memory files', tokens: '2.2k' },
-  { name: 'Skills', tokens: '369', lit: true },
-  { name: 'Messages', tokens: '16.2k' },
-]
 ---
 
 <Base class="salespage" {...SEOProps}>
@@ -175,9 +157,9 @@ const contextRows = [
 
               <!-- prettier-ignore -->
               <Markdown> 
-                I think Claude is amazing, but it's very expensive.
-                
-                I don't like wasting resources, so I built this router to save on tokens to my subscription can do more for me with the same amount of money. 
+                Claude is great, but it's expensive.
+
+                I don't like wasting resources, so I built this router to cut the tokens I spend on my subscription. That way Claude does more for me on the same money.
 
                 Simple as that.  
               </Markdown>
