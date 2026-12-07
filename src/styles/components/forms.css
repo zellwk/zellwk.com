@@ -1,7 +1,7 @@
 form {
   --border-width: 2px;
   --border-color: var(--color-zgray-700);
-  --radius: 0.5rlh;
+  --radius: 0.75rem;
 
   .label {
     /* @apply snug; */
@@ -54,9 +54,13 @@ form {
   }
 }
 
-/* Inside the skill router's form cards: grey fields with orange labels */
+/* Inside the skill router's form cards: grey fields with orange labels.
+   The fields and the button sit 1rlh inside a card with 0.75rem corners, too
+   far in for concentric corners, so they take half the card's radius to read
+   as nested inside it. */
 .router-form .newsletter-form {
   --border-color: var(--color-zgray-600);
+  --radius: 0.375rem;
 
   .label {
     color: var(--color-zorange-500);
